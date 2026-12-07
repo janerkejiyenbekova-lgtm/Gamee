@@ -1,0 +1,65 @@
+name: CI/CD - game
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  # 1) CI: kodni tekshirish va dist papkasini yig'ish
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kodni olish
+        uses: actions/checkout@v4
+
+      - name: Node o'rnatish
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: JavaScript sintaksisini tekshirish
+        run: node --check script.js
+
+      - name: HTML tekshirish (htmlhint)
+        run: npx --yes htmlhint index.html
+
+      - name: CSS tekshirish (stylelint)
+        run: |
+          npx --yes stylelint "style.css" \
+            --config '{"rules":{"block-no-empty":true,"declaration-block-no-duplicate-properties":true}}'
+
+      - name: Dist papkasini yig'ish
+        run: |
+          mkdir -p dist
+          cp index.html style.css script.js dist/
+
+      - name: Pages artifact yuklash
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  # 2) CD: faqat main branchga push bo'lganda GitHub Pages'ga joylash
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: GitHub Pages'ga joylash
+        id: deployment
+        uses: actions/deploy-pages@v4
