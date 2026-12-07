@@ -1,0 +1,79 @@
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--bg1:#04130f;--bg2:#0b2a22;--accent:#f4c95d;--text:#e9f5ef;--muted:#7fa496}
+html,body{height:100%}
+body{
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  color:var(--text);
+  background:radial-gradient(circle at 50% 30%,var(--bg2),var(--bg1) 70%);
+  overflow:hidden;user-select:none;touch-action:none;
+}
+.app{max-width:520px;height:100%;margin:0 auto;padding:14px 16px;display:flex;flex-direction:column;align-items:center;gap:10px;position:relative}
+.top{width:100%;display:flex;justify-content:space-between;align-items:center}
+h1{font-size:22px;font-weight:800;letter-spacing:.5px}
+h1 span{color:var(--accent)}
+.modes{display:flex;background:#0d211b;border:1px solid #1d4034;border-radius:999px;padding:3px}
+.mode{border:0;background:none;color:var(--muted);padding:7px 14px;border-radius:999px;font-weight:600;cursor:pointer}
+.mode.active{background:var(--accent);color:#2a1f00}
+
+.hud{width:100%;display:flex;gap:8px}
+.box{flex:1;background:#0d211b;border:1px solid #1d4034;border-radius:14px;padding:8px 6px;text-align:center}
+.box small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1px}
+.box b{font-size:24px}
+
+.stage{position:relative;width:min(92vw,52vh,420px);aspect-ratio:1;margin-top:4px;cursor:grab;flex-shrink:0}
+.stage:active{cursor:grabbing}
+.ring{position:absolute;inset:0}
+.ring::before{ /* ip */
+  content:"";position:absolute;inset:7%;border-radius:50%;
+  border:3px solid #3a2a12;box-shadow:0 0 0 1px #6b4f20 inset,0 0 30px #0008;
+}
+.marker{
+  position:absolute;left:50%;top:-8px;width:0;height:0;transform:translateX(-50%);z-index:5;
+  border-left:11px solid transparent;border-right:11px solid transparent;border-top:18px solid var(--accent);
+  filter:drop-shadow(0 0 8px var(--accent));
+}
+.bead{
+  position:absolute;left:50%;top:50%;width:var(--bs,34px);height:var(--bs,34px);
+  margin:calc(var(--bs,34px) / -2) 0 0 calc(var(--bs,34px) / -2);
+  border-radius:50%;
+  background:radial-gradient(circle at 32% 28%,#fff9 0,transparent 26%),radial-gradient(circle at 50% 50%,var(--c1),var(--c2));
+  box-shadow:0 3px 8px #000a,inset 0 -4px 8px #0006;
+  will-change:transform;
+}
+.bead i{position:absolute;inset:0;border-radius:50%}
+.bead.normal{--c1:#2fd6a3;--c2:#0a6a50}
+.bead.gold{--c1:#ffd966;--c2:#b07a00;box-shadow:0 0 14px #ffcc3399,0 3px 8px #000a,inset 0 -4px 8px #0006}
+.bead.red{--c1:#ff6b6b;--c2:#8c0f1f;box-shadow:0 0 12px #ff3b3b77,0 3px 8px #000a,inset 0 -4px 8px #0006}
+.bead.imom{--c1:#ffe9a8;--c2:#a8741a;--bs:46px}
+.bead.pop i{animation:pop .28s ease-out}
+@keyframes pop{0%{box-shadow:0 0 0 0 #fff}100%{box-shadow:0 0 0 18px #fff0}}
+
+.center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.center-num{font-size:min(22vw,92px);font-weight:900;color:var(--accent);text-shadow:0 0 30px #f4c95d55;transition:transform .1s}
+.center-num.bump{transform:scale(1.18)}
+.center-hint{color:var(--muted);font-size:13px;margin-top:2px;text-align:center;padding:0 40px}
+
+.legend{font-size:12px;color:var(--muted)}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px}
+.dot.gold{background:#ffd23f}.dot.red{background:#ff4d4d}
+
+.bottom{display:flex;gap:8px;width:100%;margin-top:auto;padding-bottom:6px}
+button{font:inherit}
+.big{flex:1;border:0;border-radius:16px;padding:15px;font-weight:800;font-size:17px;background:var(--accent);color:#2a1f00;cursor:pointer;box-shadow:0 6px 0 #a47d1e;transition:transform .08s,box-shadow .08s}
+.big:active{transform:translateY(4px);box-shadow:0 2px 0 #a47d1e}
+.big.alt{background:#2fd6a3;box-shadow:0 6px 0 #0e7a5c;color:#032}
+.big.alt:active{box-shadow:0 2px 0 #0e7a5c}
+.small{border:1px solid #1d4034;background:#0d211b;color:var(--text);border-radius:16px;padding:0 16px;cursor:pointer}
+.best{color:var(--muted);font-size:13px}
+
+body[data-mode="zikr"] .game-only{display:none!important}
+.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+
+.overlay{position:absolute;inset:0;background:#000b;display:none;align-items:center;justify-content:center;z-index:20}
+.overlay.show{display:flex}
+.card{background:#0d211b;border:1px solid var(--accent);border-radius:22px;padding:28px;text-align:center;display:flex;flex-direction:column;gap:12px;width:80%}
+.card h2{color:var(--accent)}
+.card b{font-size:30px}
+
+@media (max-height:640px){.legend,.best{display:none!important}}

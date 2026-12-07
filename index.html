@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header class="top">
+    <h1>game <span></span></h1>
+    <div class="modes">
+      <button class="mode active" data-mode="zikr">Tasbeh</button>
+      <button class="mode" data-mode="game">O'yin</button>
+    </div>
+  </header>
+
+  <section class="hud">
+    <div class="box"><small id="lblMain">Sanoq</small><b id="main">0</b></div>
+    <div class="box"><small id="lblSub">Aylanish</small><b id="sub">0</b></div>
+    <div class="box game-only"><small>Vaqt</small><b id="time">30</b></div>
+    <div class="box game-only"><small>Kombo</small><b id="combo">x0</b></div>
+  </section>
+
+  <section class="stage" id="stage">
+    <div class="marker"></div>
+    <div class="ring" id="ring"></div>
+    <div class="center">
+      <div class="center-num" id="centerNum">0</div>
+      <div class="center-hint" id="hint">Munchoqni aylantiring</div>
+    </div>
+  </section>
+
+  <p class="legend game-only">
+    <i class="dot gold"></i> Oltin +bonus &nbsp; <i class="dot red"></i> Qizil −3 va kombo yo'qoladi
+  </p>
+
+  <footer class="bottom">
+    <button id="nudge" class="big">Bos ↻</button>
+    <button id="startBtn" class="big alt game-only">Boshlash</button>
+    <button id="reset" class="small">Qayta</button>
+    <button id="sound" class="small">🔊</button>
+  </footer>
+
+  <div class="best game-only">Rekord: <b id="best">0</b></div>
+
+  <div class="overlay" id="overlay">
+    <div class="card">
+      <h2>Vaqt tugadi!</h2>
+      <p>Ball: <b id="finalScore">0</b></p>
+      <p id="finalBest"></p>
+      <button class="big" id="again">Yana o'ynash</button>
+    </div>
+  </div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
