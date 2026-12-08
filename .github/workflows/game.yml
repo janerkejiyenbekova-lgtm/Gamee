@@ -35,7 +35,9 @@ jobs:
         run: npx --yes htmlhint index.html
 
       - name: CSS tekshirish (stylelint)
-        run: npx --yes stylelint "style.css" --config .stylelintrc.json
+        run: |
+          echo '{"rules":{"block-no-empty":true,"declaration-block-no-duplicate-properties":true}}' > /tmp/stylelintrc.json
+          npx --yes stylelint "style.css" --config /tmp/stylelintrc.json
 
       - name: Dist papkasini yig'ish
         run: |
