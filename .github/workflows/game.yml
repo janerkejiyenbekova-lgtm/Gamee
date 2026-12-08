@@ -1,4 +1,4 @@
-name: CI/CD - game
+name: CI/CD - Chotki Oqimi
 
 on:
   push:
@@ -17,7 +17,6 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # 1) CI: kodni tekshirish va dist papkasini yig'ish
   build:
     runs-on: ubuntu-latest
     steps:
@@ -36,9 +35,7 @@ jobs:
         run: npx --yes htmlhint index.html
 
       - name: CSS tekshirish (stylelint)
-        run: |
-          npx --yes stylelint "style.css" \
-            --config '{"rules":{"block-no-empty":true,"declaration-block-no-duplicate-properties":true}}'
+        run: npx --yes stylelint "style.css" --config .stylelintrc.json
 
       - name: Dist papkasini yig'ish
         run: |
@@ -51,7 +48,6 @@ jobs:
         with:
           path: dist
 
-  # 2) CD: faqat main branchga push bo'lganda GitHub Pages'ga joylash
   deploy:
     if: github.event_name != 'pull_request'
     needs: build
